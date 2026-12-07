@@ -12,6 +12,14 @@ if(MSVC)
 else()
     # message("compiler: NOT MSVC")
     # add_compile_options(-Wall -Wextra -pedantic -Werror -Wl,--fatal-warnings)
+    set(SFML_INCLUDE_DIR "./SFML-2.5.1/include")
+    set(SFML_LIBRARY_DIR "./SFML-2.5.1/build/lib")
+
+    link_directories(SFML_LIBRARY_DIR)
+    include_directories(SFML_INCLUDE_DIR)
+
+    find_package(SFML 2.5.1 COMPONENTS system window graphics network audio)
+
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 endif()
 
@@ -36,7 +44,6 @@ FetchContent_Declare(
 
 # For Windows: Prevent overriding the parent project's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 FetchContent_MakeAvailable(googletest)
 
 # GoogleTest requires at least C++11
@@ -76,9 +83,9 @@ ADD_EXECUTABLE(testB
     ${SOURCE_FILES}
     #- - - - - - - - - - - - - - - - 
 )
-
-TARGET_LINK_LIBRARIES(basic_test gtest)
-TARGET_LINK_LIBRARIES(testB gtest)
+TARGET_LINK_LIBRARIES(main gtest sfml-graphics sfml-window sfml-system)
+TARGET_LINK_LIBRARIES(basic_test gtest sfml-graphics sfml-window sfml-system)
+TARGET_LINK_LIBRARIES(testB gtest sfml-graphics sfml-window sfml-system)
 
  
 
