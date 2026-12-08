@@ -10,20 +10,28 @@ private:
     graph_info* _info;
 public:
     coordinate_translator(graph_info* infoInput);
-    void translate(Vector<float> point);
-    void operator()(Vector<float> point);
+    void translate(Vector<float>*& point);
+    void operator()(Vector<float>*& point);
 };
 
 coordinate_translator::coordinate_translator(graph_info* infoInput)
 {
-    //use graph info to set up
+    _info = infoInput;
 }
 
-void coordinate_translator::translate(Vector<float> point){
-    //translate using _info
+void coordinate_translator::translate(Vector<float>*& point){
+    Vector<float>* translated = new Vector<float>;
+    float y;
+    for (int i = 0; i < _info->_points; i++)
+    {
+        y = (4 * (-point->at(i)) ) + 400;
+        translated->push_back(y);
+        //TODO include out of bounds plotting
+    }
+    point = translated;
 }
-void coordinate_translator::operator()(Vector<float> point){
-    //calls translate
+void coordinate_translator::operator()(Vector<float>*& point){
+    translate(point);
 }
 
 

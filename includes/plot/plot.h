@@ -33,38 +33,46 @@ void Plot::set_info(graph_info* infoInput)
     //equation (from graph_info) 
     //1 Tokenizer (returns infixQ)
     Queue<Token *> infix;
-    infix.push(new Integer(3));
-    infix.push(new Operator("*"));
-    infix.push(new LeftParen());
-    infix.push(new Integer(5));
-    infix.push(new Operator("+"));
-    infix.push(new Integer(6));
-    infix.push(new Operator("-"));
+    // infix.push(new Integer(3));
+    // infix.push(new Operator("*"));
+    // infix.push(new LeftParen());
+    // infix.push(new Integer(5));
+    // infix.push(new Operator("+"));
+    // infix.push(new Integer(6));
+    // infix.push(new Operator("-"));
     infix.push(new Function("X"));
-    infix.push(new RightParen());
-    infix.push(new Operator("/"));
-    infix.push(new Integer(9));
+    // infix.push(new RightParen());
+    // infix.push(new Operator("/"));
+    // infix.push(new Integer(9));
     //2 shunting yard (returns postfix)
     ShuntingYard sy(infix);
     sy.infix(infix);
     _postfixQueue = sy.postfix();
-    //3 call operator() to get screen coords
 }
 
 Vector<float> Plot::operator()()
 {
     //1 loops through between domain's min & max using graph_info
     //1.1 Local RPN
+    Vector<float>* yPoints = new Vector<float>;
     RPN rpn(_postfixQueue);   
-    //perform rpn with loop number
-    //push to vector
-
+    float step = (info->_domain.y-info->_domain.x)/info->_points;
+    float start = info->_domain.x;
+    for (int i = 0; i < info->_points; i++)
+    {
+        //perform rpn with loop number
+        //push to vector
+        yPoints->push_back(rpn(start));
+        start = start + step;
+    }
+    
     //2 use a coordinate translator
     //object to convert graph coords to screen coords
     //return vector of screen points  
-    coordinate_translator transform(info);
     //transform entire vector of floats
-
+    coordinate_translator transform(info);
+    transform(yPoints);
+    return *yPoints;
 }
 
 #endif

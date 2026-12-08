@@ -22,7 +22,7 @@ void System::Step(int command,graph_info* infoInput)
     _g.update(command, infoInput);
 }
 
-void System::Draw()
+void System::Draw(sf::RenderWindow* window)
 {
-    _g.draw();
+    _g.draw(window);
 }

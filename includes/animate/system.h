@@ -14,7 +14,7 @@ public:
     //used to manage multiple graphs if needed
     void set_info(graph_info* infoInput);           //initialize system's graph
     void Step(int command,graph_info* infoInput);   //change system's graph
-    void Draw();                                    //draw system's graph
+    void Draw(sf::RenderWindow* window);                                    //draw system's graph
 private:
     Graph _g; 
 };

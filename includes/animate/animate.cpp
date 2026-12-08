@@ -55,7 +55,8 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
 void animate::Draw()
 {
     // Look at the data and based on the data, draw shapes on window object.
-    system.Draw();
+    sf::RenderWindow* windowPtr = &window; 
+    system.Draw(windowPtr);
     // if (mouseIn)
     // {
     //     window.draw(mousePoint);
