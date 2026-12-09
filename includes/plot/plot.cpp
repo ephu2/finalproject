@@ -14,19 +14,19 @@ void Plot::set_info(graph_info* infoInput)
     info = infoInput;
     //1 Tokenizer (returns infixQ)
     Queue<Token *> infix;
-    // infix.push(new LeftParen());
     // infix.push(new Integer(5));
-    // infix.push(new Operator("+"));
     // infix.push(new Integer(10));
     // infix.push(new Operator("-"));
-    infix.push(new Function("X"));
-    infix.push(new Function("X"));  
+    infix.push(new Integer(3.2));
     infix.push(new Operator("*"));
-    // infix.push(new Integer(10));
-    // infix.push(new RightParen());
+    infix.push(new Function("X"));  
+    infix.push(new Operator("+"));
+    // infix.push(new LeftParen());
     // infix.push(new Function("sin"));
+    // infix.push(new Function("X"));
+    // infix.push(new RightParen());
     // infix.push(new Operator("/"));
-    // infix.push(new Integer(9));
+    infix.push(new Integer(0));
     //2 shunting yard (returns postfix)
     ShuntingYard sy(infix);
     sy.infix(infix);
@@ -52,7 +52,6 @@ Vector<float>* Plot::operator()()
         //perform rpn with loop number
         //push to vector
         yPoints->push_back(rpn(start));
-        cout << i << ' ' << start << ' ' << rpn(start) << endl;
         start = start + step;
     }
     //2 use a coordinate translator

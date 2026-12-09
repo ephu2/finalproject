@@ -23,6 +23,9 @@ void Graph::set_info(graph_info* infoInput){
 
 void Graph::update(int command, graph_info* infoInput){
     //TODO responds to commands
+    //to shift left change domain and origin
+    //to shift up change origin
+    //to scale change difference in domain
 }
 
 void Graph::draw(sf::RenderWindow* window){
@@ -30,15 +33,13 @@ void Graph::draw(sf::RenderWindow* window){
     //for loop to draw
     sf::CircleShape circle(3);
     //evenly space steps
-    float step = (info->_domain.y-info->_domain.x) / (info->_points);
+    float step = WORK_PANEL / (info->_points);
     //starting domain
     float xScreen = info->_domain.x;
     for (int i = 0; i < info->_points; i++)
     {
-        //TODO implement x shifting
-        circle.setPosition({384 * xScreen+ 768, _points->at(i)});
+        circle.setPosition({xScreen, _points->at(i)});
         window->draw(circle);
         xScreen = xScreen + step;
     }
-    
 }

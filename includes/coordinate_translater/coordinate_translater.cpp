@@ -7,12 +7,12 @@ coordinate_translator::coordinate_translator(graph_info* infoInput){
 
 void coordinate_translator::translate(Vector<float>* point){
     float y;
+    //divide screen height by y domain to find pixelPerUnit 
+    float pixelPerUnit = SCREEN_HEIGHT/(_info->_domain.y-_info->_domain.x);
     for (int i = 0; i < _info->_points; i++)
     {
-        //each unit is 384 pixels at 1536 work area with scale to 100
-        y = (384 * (-point->at(i))) + 540;
+        y = (pixelPerUnit * (-point->at(i))) + _info->_origin.y;
         point->at(i) = y;
-        //TODO include out of bounds plotting
     }
 }
 

@@ -73,15 +73,15 @@ double RPN::operator ()(float variable){
         case FUNCTION:{
             double result;
             string fnType = it->_item->op();
-            if (fnType == "max" || fnType == "min") 
+            // if (fnType == "max" || fnType == "min") 
             //handle multiple parameter functions
-            {   
+            // {   
                 //TODO handle multiple parameters
                 //double parameter = (evalStack.pop())->Num();
                 //double parameter2 = (evalStack.pop())->Num();
                 //result = evalFunctionMultiple(parameter,it); 
-            }
-            else if (fnType == "X") //handle variable
+            // }
+            if (fnType == "X") //handle variable
             {
                 result = variable;
             }
