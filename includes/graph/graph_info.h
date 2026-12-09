@@ -9,11 +9,11 @@ using namespace std;
 
 struct graph_info
 {
-    string _equation;
-    sf::Vector2f _windowDimensions;
-    sf::Vector2f _origin;
-    sf::Vector2f _scale;
-    sf::Vector2f _domain;
+    string _equation;                   //equation of graph
+    sf::Vector2f _windowDimensions;     //window's size (defined in constant.h)   
+    sf::Vector2f _origin;               //graph's 0,0 in screen coordinates
+    sf::Vector2f _scale;                //Scale 100% by default 
+    sf::Vector2f _domain;               //Units for left and right side
     int _points;
     graph_info();
 };

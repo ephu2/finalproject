@@ -52,7 +52,7 @@ void RPN::set_input(Queue<Token*> input)
     _postfixQueue = input;
 }
 
-double RPN::operator ()(int variable){
+double RPN::operator ()(float variable){
         Stack<Token*> evalStack;
     for (Queue<Token*>::Iterator it = _postfixQueue.begin();
         it != _postfixQueue.end() ;it++)

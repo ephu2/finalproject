@@ -20,11 +20,11 @@ void Plot::set_info(graph_info* infoInput)
     // infix.push(new Integer(10));
     // infix.push(new Operator("-"));
     infix.push(new Function("X"));
-    // infix.push(new Function("X"));  
-    // infix.push(new Operator("*"));
+    infix.push(new Function("X"));  
+    infix.push(new Operator("*"));
     // infix.push(new Integer(10));
     // infix.push(new RightParen());
-    infix.push(new Function("tan"));
+    // infix.push(new Function("sin"));
     // infix.push(new Operator("/"));
     // infix.push(new Integer(9));
     //2 shunting yard (returns postfix)
@@ -43,18 +43,17 @@ Vector<float>* Plot::operator()()
     yPoints->pop_back();
     yPoints->pop_back();
     RPN rpn(_postfixQueue);   
-    // float step = (info->_domain.y-info->_domain.x)/info->_points;
-    // float start = info->_domain.x;
-    float step = 1;
-    float start= 0;
-    cout << *yPoints << endl;
+    //evenly space steps
+    float step = (info->_domain.y-info->_domain.x) / (info->_points);
+    //starting domain
+    float start = info->_domain.x;
     for (int i = 0; i < info->_points; i++)
     {
         //perform rpn with loop number
         //push to vector
         yPoints->push_back(rpn(start));
+        cout << i << ' ' << start << ' ' << rpn(start) << endl;
         start = start + step;
-        // std::cout << start << ' ' << rpn(start) << endl;
     }
     //2 use a coordinate translator
     //object to convert graph coords to screen coords

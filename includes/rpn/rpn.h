@@ -21,7 +21,7 @@ public:
     RPN(Queue<Token*> input);               //initialize RPN
     double operator()();                    //run rpn without variable
     void set_input(Queue<Token*> input);    //change RPN
-    double operator()(int variable);        //run RPN with variable
+    double operator()(float variable);        //run RPN with variable
 };
 
 #endif

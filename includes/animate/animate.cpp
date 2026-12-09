@@ -4,7 +4,7 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
 
 {
     cout << "animate CTOR: TOP" << endl;
-    window.create(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT), "SFML window!");
+    window.create(sf::VideoMode(SCREEN_WIDTH, SCREEN_HEIGHT), "Graphing Calculator");
     // VideoMode class has functions to detect screen size etc.
     // RenderWindow constructor has a third argumnet to set style
     // of the window: resize, fullscreen etc.

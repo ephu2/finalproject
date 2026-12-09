@@ -7,16 +7,13 @@ coordinate_translator::coordinate_translator(graph_info* infoInput){
 
 void coordinate_translator::translate(Vector<float>* point){
     float y;
-    cout << *point << endl;
     for (int i = 0; i < _info->_points; i++)
     {
-        // std::cout << point->at(i) << " ";
-        y = (4 * (-point->at(i))) + 400;
-        std::cout << y << endl; 
+        //each unit is 384 pixels at 1536 work area with scale to 100
+        y = (384 * (-point->at(i))) + 540;
         point->at(i) = y;
         //TODO include out of bounds plotting
     }
-    // point = translated;
 }
 
 void coordinate_translator::operator()(Vector<float>* point){

@@ -29,15 +29,16 @@ void Graph::draw(sf::RenderWindow* window){
     //TODO draw axis using rectangle from priv member variables
     //for loop to draw
     sf::CircleShape circle(3);
-    float step = 0.1; //(info->_domain.y-info->_domain.x)/info->_points;
-    float start = 0; //info->_domain.x;
+    //evenly space steps
+    float step = (info->_domain.y-info->_domain.x) / (info->_points);
+    //starting domain
+    float xScreen = info->_domain.x;
     for (int i = 0; i < info->_points; i++)
     {
         //TODO implement x shifting
-        circle.setPosition({start + 20, _points->at(i)});
+        circle.setPosition({384 * xScreen+ 768, _points->at(i)});
         window->draw(circle);
-        // std::cout << _points->at(i) << endl;
-        start = start + step;
+        xScreen = xScreen + step;
     }
     
 }

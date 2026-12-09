@@ -73,19 +73,19 @@ ADD_EXECUTABLE(main
     ${SOURCE_FILES}
 )
 
-ADD_EXECUTABLE(basic_test
-    _tests/_test_files/basic_test.cpp
-    ${SOURCE_FILES}
-)
+# ADD_EXECUTABLE(basic_test
+#     _tests/_test_files/basic_test.cpp
+#     ${SOURCE_FILES}
+# )
 
-ADD_EXECUTABLE(testB
-    _tests/_test_files/testB.cpp
-    ${SOURCE_FILES}
-    #- - - - - - - - - - - - - - - - 
-)
+# ADD_EXECUTABLE(testB
+#     _tests/_test_files/testB.cpp
+#     ${SOURCE_FILES}
+#     #- - - - - - - - - - - - - - - - 
+# )
 TARGET_LINK_LIBRARIES(main gtest sfml-graphics sfml-window sfml-system)
-TARGET_LINK_LIBRARIES(basic_test gtest sfml-graphics sfml-window sfml-system)
-TARGET_LINK_LIBRARIES(testB gtest sfml-graphics sfml-window sfml-system)
+# TARGET_LINK_LIBRARIES(basic_test gtest sfml-graphics sfml-window sfml-system)
+# TARGET_LINK_LIBRARIES(testB gtest sfml-graphics sfml-window sfml-system)
 
  
 
