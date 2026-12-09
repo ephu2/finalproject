@@ -112,11 +112,19 @@ void animate::processEvents()
             {
             case sf::Keyboard::Left:
                 sidebar[SB_KEY_PRESSED] = "LEFT ARROW";
-                command = 4;
+                command = 1;
                 break;
             case sf::Keyboard::Right:
                 sidebar[SB_KEY_PRESSED] = "RIGHT ARROW";
-                command = 6;
+                command = 2;
+                break;
+            case sf::Keyboard::Up:
+                sidebar[SB_KEY_PRESSED] = "UP ARROW";
+                command = 3;
+                break;
+            case sf::Keyboard::Down:
+                sidebar[SB_KEY_PRESSED] = "DOWN ARROW";
+                command = 4;
                 break;
             case sf::Keyboard::Escape:
                 sidebar[SB_KEY_PRESSED] = "ESC: EXIT";
