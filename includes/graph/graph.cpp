@@ -1,12 +1,14 @@
 #include "graph.h"
+#include "iostream"
 
 Graph::Graph(){}
 
 Graph::Graph(graph_info* infoInput)
 {
-    set_info(infoInput);
-    update(0,infoInput);
-    Plot _plotter(info);
+    set_info(infoInput);             //give graph object graph info
+    // update(0,infoInput);
+    _plotter.set_info(info);         //pass graph's info into plotter
+    _points = _plotter();            //get vector of points from plotter
 }
 
 void Graph::set_info(graph_info* infoInput){
@@ -20,19 +22,21 @@ void Graph::set_info(graph_info* infoInput){
 }
 
 void Graph::update(int command, graph_info* infoInput){
-
+    //TODO responds to commands
 }
 
 void Graph::draw(sf::RenderWindow* window){
     //TODO draw axis using rectangle from priv member variables
     //for loop to draw
     sf::CircleShape circle(3);
-    float step = 40;//(info->_domain.y-info->_domain.x)/info->_points;
-    float start = 0;//info->_domain.x;
+    float step = 0.1; //(info->_domain.y-info->_domain.x)/info->_points;
+    float start = 0; //info->_domain.x;
     for (int i = 0; i < info->_points; i++)
     {
-        circle.setPosition({start, _points->at(i)});
+        //TODO implement x shifting
+        circle.setPosition({start + 20, _points->at(i)});
         window->draw(circle);
+        // std::cout << _points->at(i) << endl;
         start = start + step;
     }
     

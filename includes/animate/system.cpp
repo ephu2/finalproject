@@ -1,12 +1,10 @@
-#include <iostream>
-
 #include "system.h"
-#include "constants.h"
-#include "../graph/graph.h"
 
-using namespace std;
-
-System::System(){}
+System::System()
+{
+    graph_info* newInfo = new graph_info;
+    _g = Graph(newInfo);
+}
 
 System::System(graph_info* infoInput)
 {

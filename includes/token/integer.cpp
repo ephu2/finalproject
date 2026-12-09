@@ -1,19 +1,4 @@
-#ifndef INTEGER_H
-#define INTEGER_H
-
-#include <string>
-#include "token.h"
-
-class Integer : public Token
-{
-private:
-    double _num;
-public:
-    Integer();
-    Integer(double input);
-    Integer(string input);
-    double Num();
-};
+#include "integer.h"
 
 Integer::Integer(double input){
     _TokenString = to_string(input);
@@ -30,4 +15,3 @@ Integer::Integer(string input){
 double Integer::Num(){
     return _num;
 }
-#endif

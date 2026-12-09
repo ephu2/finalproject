@@ -1,5 +1,6 @@
 #include "sidebar.h"
 #include "constants.h"
+
 Sidebar::Sidebar()
 {
 }

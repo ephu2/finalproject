@@ -1,9 +1,4 @@
-#include <iostream>
 #include "animate.h"
-#include "constants.h"
-#include "system.h"
-
-using namespace std;
 
 animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
 
@@ -161,6 +156,7 @@ void animate::processEvents()
         }
     }
 }
+
 void animate::run()
 {
     while (window.isOpen())

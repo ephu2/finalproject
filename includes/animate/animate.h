@@ -1,8 +1,17 @@
-#ifndef GAME_H
-#define GAME_H
+#ifndef ANIMATE_H
+#define ANIMATE_H
+
 #include <SFML/Graphics.hpp>
+#include <iostream>
+#include "../graph/graph_info.h"
+#include "../graph/graph.h"
 #include "system.h"
 #include "sidebar.h"
+#include "animate.h"
+#include "constants.h"
+
+using namespace std;
+
 class animate{
 public:
     animate();
@@ -26,4 +35,4 @@ private:
 
 // string mouse_pos_string(sf::RenderWindow& window);
 
-#endif // GAME_H
+#endif
