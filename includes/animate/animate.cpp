@@ -138,6 +138,18 @@ void animate::processEvents()
                 sidebar[SB_KEY_PRESSED] = "ESC: EXIT";
                 window.close();
                 break;
+            case sf::Keyboard::Num1:
+                sidebar[SB_KEY_PRESSED] = "Equation 1";
+                command = 7;
+                break;
+            case sf::Keyboard::Num2:
+                sidebar[SB_KEY_PRESSED] = "Equation 2";
+                command = 8;
+                break;
+            case sf::Keyboard:: Num3:
+                sidebar[SB_KEY_PRESSED] = "Equation 3";
+                command = 9;
+                break;
             }
 
             break;

@@ -15,17 +15,22 @@ Plot::Plot(){};
 
 Plot::Plot(graph_info* infoInput)
 {
-    set_info(infoInput);
+    info = infoInput;
 }
 
 void Plot::set_info(graph_info* infoInput)
 {
     //equation (from graph_info)
-    // info->_equation = "sin X";
-    // Queue<Token *> infix = Tokenize(info->_equation);
-    Queue<Token *> infix;
-    // delete info; 
     info = infoInput;
+    info->_equation = " cos  X ";
+    Queue<Token *> infix = Tokenize(info->_equation);
+    // for (Queue<Token*>::Iterator it = infix.begin(); it != infix.end(); it++)
+    // {
+    //     cout << *(it->_item);
+    // }
+    
+    // Queue<Token *> infix;
+    // delete info; 
     // while (!_postfixQueue.empty())
     // {
     //     delete _postfixQueue.pop();
@@ -36,8 +41,8 @@ void Plot::set_info(graph_info* infoInput)
     // infix.push(new Operator("-"));
     // infix.push(new Integer(3.2));
     // infix.push(new LeftParen());
-    infix.push(new Function("sin"));
-    infix.push(new Function("X"));
+    // infix.push(new Function("sin"));
+    // infix.push(new Function("X"));
     // infix.push(new RightParen());
     // infix.push(new Operator("+"));
     // infix.push(new LeftParen());

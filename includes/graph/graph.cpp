@@ -65,6 +65,7 @@ void Graph::update(int command, graph_info* infoInput){
             //to scale change difference in domain
         case 5:
             //zoom in
+            //TODO fix scaling after panning
             info->_domain.x = info->_domain.x * 0.8; 
             info->_domain.y = info->_domain.y * 0.8;
             break;
@@ -73,7 +74,7 @@ void Graph::update(int command, graph_info* infoInput){
             info->_domain.x = info->_domain.x * 1.2; 
             info->_domain.y = info->_domain.y * 1.2;
             break;
-            //to scale change difference in domain
+            //to scale change difference in domain        
         default:
             break;
     }
