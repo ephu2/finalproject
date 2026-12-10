@@ -12,7 +12,7 @@ void coordinate_translator::translate(Vector<float>* point){
     for (int i = 0; i < _info->_points; i++)
     {
         y = (pixelPerUnit * (-point->at(i))) + _info->_origin.y;
-        std::cout << _info->_origin.y << endl;
+        // std::cout << _info->_origin.y << endl;
         point->at(i) = y;
     }
 }

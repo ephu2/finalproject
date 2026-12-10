@@ -8,6 +8,7 @@
 #include <vector>
 #include <list>
 #include "../array_functions/array_functions.h"
+#include <cassert>
 
 using namespace std;
 
@@ -17,7 +18,7 @@ template <class T>
 class Vector{
 public:
 
-    Vector(int capacity = 100);
+    Vector(int capacity = 0);
     Vector(T *arr, int size);
     // big three:
     ~Vector();
@@ -168,10 +169,7 @@ void Vector<T>::push_back(const T& item){
 
 template <class T>
 T Vector<T>::pop_back(){
-    if (_how_many == 0)
-    {
-        return -1;
-    }
+    assert(_how_many > 0);
     T val = *(_vectorPointer+_how_many-1); 
     _vectorPointer = remove_last_entry_template<T>(_vectorPointer,0, _how_many, _capacity);
     return val;

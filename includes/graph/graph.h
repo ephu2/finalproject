@@ -14,6 +14,8 @@
         sf::Font font;                      
     public:
         Graph();     //default constructor and doesn't change any values                                       
+        Graph& operator=(const Graph& RHS);
+        ~Graph();
         Graph(graph_info* infoInput);                       
         void set_info(graph_info* infoInput);               //set info of graph_info
         void update(int command, graph_info* infoInput);    //update graph    

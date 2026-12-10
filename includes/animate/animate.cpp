@@ -126,6 +126,14 @@ void animate::processEvents()
                 sidebar[SB_KEY_PRESSED] = "DOWN ARROW";
                 command = 4;
                 break;
+            case sf::Keyboard::Equal:
+                sidebar[SB_KEY_PRESSED] = "ZOOM IN";
+                command = 5;
+                break;
+            case sf::Keyboard::Dash:
+                sidebar[SB_KEY_PRESSED] = "ZOOM OUT";
+                command = 6;
+                break;
             case sf::Keyboard::Escape:
                 sidebar[SB_KEY_PRESSED] = "ESC: EXIT";
                 window.close();

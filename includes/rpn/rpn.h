@@ -19,6 +19,7 @@ private:
     double evalFunctionSingle(double number,Queue<Token *>::Iterator it);
 public:
     RPN(Queue<Token*> input);               //initialize RPN
+    ~RPN();
     double operator()();                    //run rpn without variable
     void set_input(Queue<Token*> input);    //change RPN
     double operator()(float variable);        //run RPN with variable

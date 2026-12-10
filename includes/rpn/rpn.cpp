@@ -4,6 +4,10 @@ RPN::RPN(Queue<Token*> input){
     _postfixQueue = input;
 }
 
+RPN::~RPN(){
+    
+}
+
 double RPN::operator ()(){ 
     Stack<Token*> evalStack;
     for (Queue<Token*>::Iterator it = _postfixQueue.begin();

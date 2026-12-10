@@ -1,5 +1,15 @@
 #include "plot.h"
-#include <iostream>
+#include <sstream>
+#include <cstring>
+#include <cctype>
+#include <cassert>
+
+Plot::~Plot(){
+    // while (!_postfixQueue.empty())
+    // {
+    //     delete _postfixQueue.pop();
+    // }
+}
 
 Plot::Plot(){};
 
@@ -10,23 +20,34 @@ Plot::Plot(graph_info* infoInput)
 
 void Plot::set_info(graph_info* infoInput)
 {
-    //equation (from graph_info) 
-    info = infoInput;
-    //1 Tokenizer (returns infixQ)
+    //equation (from graph_info)
+    // info->_equation = "sin X";
+    // Queue<Token *> infix = Tokenize(info->_equation);
     Queue<Token *> infix;
+    // delete info; 
+    info = infoInput;
+    // while (!_postfixQueue.empty())
+    // {
+    //     delete _postfixQueue.pop();
+    // }
+    //1 Tokenizer (returns infixQ)
     // infix.push(new Integer(5));
     // infix.push(new Integer(10));
     // infix.push(new Operator("-"));
-    infix.push(new Integer(3.2));
-    infix.push(new Operator("*"));
-    infix.push(new Function("X"));  
-    infix.push(new Operator("+"));
+    // infix.push(new Integer(3.2));
     // infix.push(new LeftParen());
-    // infix.push(new Function("sin"));
+    infix.push(new Function("sin"));
+    infix.push(new Function("X"));
+    // infix.push(new RightParen());
+    // infix.push(new Operator("+"));
+    // infix.push(new LeftParen());
+    // infix.push(new Function("cos"));
     // infix.push(new Function("X"));
     // infix.push(new RightParen());
+    // infix.push(new Operator("*"));
     // infix.push(new Operator("/"));
-    infix.push(new Integer(0));
+    // infix.push(new Function("X"));  
+    // infix.push(new Integer(0));
     //2 shunting yard (returns postfix)
     ShuntingYard sy(infix);
     sy.infix(infix);
@@ -38,10 +59,6 @@ Vector<float>* Plot::operator()()
     //1 loops through between domain's min & max using graph_info
     //1.1 Local RPN
     Vector<float>* yPoints = new Vector<float>;
-    yPoints->set_size(3);
-    yPoints->pop_back();
-    yPoints->pop_back();
-    yPoints->pop_back();
     RPN rpn(_postfixQueue);   
     //evenly space steps
     float step = (info->_domain.y-info->_domain.x) / (info->_points);
@@ -62,4 +79,42 @@ Vector<float>* Plot::operator()()
     coordinate_translator transform(info);
     transform(yPoints);
     return yPoints;
+}
+
+Queue<Token*> Plot::Tokenize(std::string input){
+    Queue<Token*> infixQueue;
+    std::istringstream stream(input);
+    std::string word;
+
+    while (stream >> word) {
+        if (word == "*" || word == "-" ||           
+                 word == "+" || word == "/" ||
+                 word == "sin" || word == "cos"||
+                 word == "tan" || word == "cot"||
+                 word == "log" || word == "ln"||
+                 word == "abs" || word == "X")
+        {
+            infixQueue.push(new Function(word));
+        }
+        else if (word == "(")
+        {
+            infixQueue.push(new LeftParen());
+        }
+        else if (word == ")")
+        {
+            infixQueue.push(new RightParen());
+        }
+        if (std::isdigit(word.at(0)))
+        {
+            for (int i = 0; i < word.length(); i++)
+            {
+                if (!std::isdigit(word.at(i)))
+                {
+                    assert(!std::isdigit(word.at(i)));
+                }
+            }
+            infixQueue.push(new Integer(word));
+        }    
+    }
+    return infixQueue;
 }
