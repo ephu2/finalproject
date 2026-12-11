@@ -3,6 +3,7 @@
 #include <cstring>
 #include <cctype>
 #include <cassert>
+#include <iostream>
 
 Plot::~Plot(){
     // while (!_postfixQueue.empty())
@@ -22,7 +23,7 @@ void Plot::set_info(graph_info* infoInput)
 {
     //equation (from graph_info)
     info = infoInput;
-    info->_equation = " cos  X ";
+    info->_equation = "( cos X ) * X";
     Queue<Token *> infix = Tokenize(info->_equation);
     // for (Queue<Token*>::Iterator it = infix.begin(); it != infix.end(); it++)
     // {
@@ -54,8 +55,8 @@ void Plot::set_info(graph_info* infoInput)
     // infix.push(new Function("X"));  
     // infix.push(new Integer(0));
     //2 shunting yard (returns postfix)
-    ShuntingYard sy(infix);
-    sy.infix(infix);
+    ShuntingYard sy(infix);         //initialize
+    sy.infix(infix);                //duplicate?
     _postfixQueue = sy.postfix();
 }
 
@@ -90,10 +91,14 @@ Queue<Token*> Plot::Tokenize(std::string input){
     Queue<Token*> infixQueue;
     std::istringstream stream(input);
     std::string word;
-
     while (stream >> word) {
+        cout << word;
         if (word == "*" || word == "-" ||           
-                 word == "+" || word == "/" ||
+                 word == "+" || word == "/" )
+        {
+            infixQueue.push(new Operator(word));
+        }
+        else if (
                  word == "sin" || word == "cos"||
                  word == "tan" || word == "cot"||
                  word == "log" || word == "ln"||
@@ -120,6 +125,7 @@ Queue<Token*> Plot::Tokenize(std::string input){
             }
             infixQueue.push(new Integer(word));
         }    
+        cout << infixQueue;
     }
     return infixQueue;
 }

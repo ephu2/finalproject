@@ -6,7 +6,7 @@
 #include "includes/stack/MyStack.h"
 #include "includes/plot/plot.h"
 #include "includes/vector/vector_class.h"
-#include "includes/graph/graph_info.h"
+#include "includes/graph/graph_info.h"  
 #include "includes/token/token.h"
 #include "includes/token/function.h"
 #include "includes/shunting_yard/shunting_yard.h"

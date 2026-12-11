@@ -4,6 +4,10 @@ System::System()
 {
     graph_info* newInfo = new graph_info;
     _g = Graph(newInfo);
+    for (int i = 0; i < 3; i++)
+    {
+        graphType.push_back(new Graph(newInfo));
+    }    
 }
 
 System::System(graph_info* infoInput)
@@ -27,10 +31,15 @@ void System::Step(int command,graph_info* infoInput)
     //     switch (command)
     //     {
     //     case 7:
-    //         _g.info->_equation = "X * X";
+    //         // infoInput->_equation = "X * X";
+    //         _g = *(graphType.at(1));
     //         break;
     //     case 8:
+    //         _g = *(graphType.at(1));
+    //         _g.set_info();
+            
     //         infoInput->_equation = "X * X * X";
+
     //         break;
     //     case 9:
     //         infoInput->_equation = "cos X * X";

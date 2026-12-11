@@ -43,7 +43,18 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
     myTextLabel.setCharacterSize(20);
     myTextLabel.setStyle(sf::Text::Bold);
     myTextLabel.setFillColor(sf::Color::Green);
-    myTextLabel.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 5));
+    myTextLabel.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 75));
+    
+    // Equation = sf::Text("sin x \n cos x", font);
+    // Equation.setCharacterSize(20);
+    // Equation.setStyle(sf::Text::Bold);
+    // Equation.setFillColor(sf::Color::Green);
+    // Equation.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 5));
+    
+
+    // sf::RectangleShape button({200.f, 60.f});
+    // button.setPosition({300.f, 270.f});
+    // button.setFillColor(sf::Color(70, 130, 180));
     cout << "animate instantiated successfully." << endl;
 }
 
@@ -67,6 +78,7 @@ void animate::Draw()
     // drawing Test: . . . . . . . . . . . .
     // This is how you draw text:)
     window.draw(myTextLabel);
+
     //. . . . . . . . . . . . . . . . . . .
 }
 

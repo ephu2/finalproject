@@ -1,4 +1,5 @@
 #include "rpn.h"
+#include <iostream>
 
 RPN::RPN(Queue<Token*> input){
     _postfixQueue = input;
@@ -157,6 +158,7 @@ double RPN::evalFunctionSingle(double number,Queue<Token *>::Iterator it){
     {
         return abs(number);
     }
+    cout << "invalid function in RPN eval" << endl;
     return -1;
 }
 
