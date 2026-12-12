@@ -18,7 +18,6 @@ public:
     void Draw(sf::RenderWindow* window);                                    //draw system's graph
 private:
     Graph _g; 
-    Vector<Graph*> graphType;
 };
 
 #endif // SYSTEM_H

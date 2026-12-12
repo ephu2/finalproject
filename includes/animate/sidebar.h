@@ -13,14 +13,17 @@ class Sidebar
 public:
     Sidebar();
     Sidebar(float left, float width);
+    Sidebar(sf::Event event);
     void draw(sf::RenderWindow& window);
     string& operator [](int index);
+    void equationInput(sf::Event event);
 private:
     sf::RectangleShape rect;            //sidebar rectangle
     vector<string> items;               //strings to place on the sidebar
     sf::Font font;                      //used to draw text
     sf::Text sb_text;                   //used to draw strings on the window object
-
+    string userInput;
+    string inputText;
     float _left;
     float _width;
 

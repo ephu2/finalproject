@@ -50,12 +50,14 @@ Sidebar::Sidebar(float left, float width) : _left(left), _width(width)
     ////this is how you would position text on screen:
     // sb_text.setPosition(sf::Vector2f(10, SCREEN_HEIGHT-sb_text.getLocalBounds().height-5));
 
-    items.push_back("sidebar sample text");
+    items.push_back("Equations");
     // Fill the items vector with empty strings so that we can use [] to read them:
     for (int i = 0; i < 30; i++)
     {
         items.push_back("");
     }
+    //set input string to empty
+    userInput = "";
     cout << "Sidebar: CTOR: Exit." << endl;
 }
 
@@ -92,4 +94,28 @@ void Sidebar::draw(sf::RenderWindow &window)
 string &Sidebar::operator[](int index)
 {
     return items[index];
+}
+
+void Sidebar::equationInput(sf::Event event)
+{
+    // Handle Backspace
+    if (event.type == sf::Event::KeyPressed && 
+        event.key.code == sf::Keyboard::BackSpace &&
+        !userInput.empty())
+    {
+        userInput.pop_back();
+    }
+    else if (event.type == sf::Event::TextEntered) {
+        // Handle Letters
+        if (event.text.unicode >= 32 && event.text.unicode < 128 &&
+            event.text.unicode != 39 ) {
+            //avoid apostrophe input
+            // cout << static_cast<int>(event.text.unicode) << ' ' << endl;
+            userInput += static_cast<char>(event.text.unicode);
+        }
+    }
+    
+    // Update displayed text (add a '_' cursor if focused)
+    inputText = userInput + "_";
+    items[3] = inputText;
 }

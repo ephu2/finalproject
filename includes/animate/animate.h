@@ -29,8 +29,8 @@ private:
     sf::Font font;                      //font to draw on main screen
     sf::Text myTextLabel;               //text to draw on main screen
     int command;                        //command to send to system
-    //bool mouseIn;                       //mouse is in the screen
-
+    //bool mouseIn;                     //mouse is in the screen
+    bool textFocus;                     //text focus
 };
 
 // string mouse_pos_string(sf::RenderWindow& window);

@@ -55,6 +55,9 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
     // sf::RectangleShape button({200.f, 60.f});
     // button.setPosition({300.f, 270.f});
     // button.setFillColor(sf::Color(70, 130, 180));
+
+    //disable text focus
+    textFocus = false;
     cout << "animate instantiated successfully." << endl;
 }
 
@@ -86,6 +89,19 @@ void animate::update()
 {
     // cause changes to the data for the next frame
     system.Step(command,_info);
+    // enable textbox
+    if (command == 10 && textFocus == false)
+    {
+        //switch to user input text
+        textFocus = true;
+    }
+    else if (command == 10 && textFocus == true)
+    {
+        //switch to graph
+        textFocus = false;
+        //make new graph equation
+        
+    } 
     command = 0;
     // if (mouseIn)
     // {
@@ -110,6 +126,11 @@ void animate::processEvents()
     // float mouseX, mouseY;
     while (window.pollEvent(event)) // or waitEvent
     {
+        //write equation mode
+        if (textFocus)
+        {
+            sidebar.equationInput(event);
+        }
         // check the type of the event...
         switch (event.type)
         {
@@ -117,84 +138,86 @@ void animate::processEvents()
         case sf::Event::Closed:
             window.close();
             break;
-
         // key pressed
         case sf::Event::KeyPressed:
-            switch (event.key.code)
-            {
-            case sf::Keyboard::Right:
-                sidebar[SB_KEY_PRESSED] = "LEFT ARROW";
-                command = 1;
-                break;
-            case sf::Keyboard::Left:
-                sidebar[SB_KEY_PRESSED] = "RIGHT ARROW";
-                command = 2;
-                break;
-            case sf::Keyboard::Up:
-                sidebar[SB_KEY_PRESSED] = "UP ARROW";
-                command = 3;
-                break;
-            case sf::Keyboard::Down:
-                sidebar[SB_KEY_PRESSED] = "DOWN ARROW";
-                command = 4;
-                break;
-            case sf::Keyboard::Enter:
-                if (event.key.shift)
+                switch (event.key.code)
                 {
-                    sidebar[SB_KEY_PRESSED] = "ZOOM OUT";
-                    command = 6;
+                case sf::Keyboard::Right:
+                    sidebar[SB_KEY_PRESSED] = "LEFT ARROW";
+                    command = 1;
+                    break;
+                case sf::Keyboard::Left:
+                    sidebar[SB_KEY_PRESSED] = "RIGHT ARROW";
+                    command = 2;
+                    break;
+                case sf::Keyboard::Up:
+                    sidebar[SB_KEY_PRESSED] = "UP ARROW";
+                    command = 3;
+                    break;
+                case sf::Keyboard::Down:
+                    sidebar[SB_KEY_PRESSED] = "DOWN ARROW";
+                    command = 4;
+                    break;
+                case sf::Keyboard::Enter:
+                    if (event.key.shift)
+                    {
+                        sidebar[SB_KEY_PRESSED] = "ZOOM OUT";
+                        command = 6;
+                    }
+                    else
+                    {
+                        sidebar[SB_KEY_PRESSED] = "ZOOM IN";
+                        command = 5;
+                    }
+                    break;
+                case sf::Keyboard::Escape:
+                    sidebar[SB_KEY_PRESSED] = "ESC: EXIT";
+                    window.close();
+                    break;
+                // case sf::Keyboard::Num1:
+                //     sidebar[SB_KEY_PRESSED] = "Equation 1";
+                //     command = 7;
+                //     break;
+                // case sf::Keyboard::Num2:
+                //     sidebar[SB_KEY_PRESSED] = "Equation 2";
+                //     command = 8;
+                //     break;
+                // case sf::Keyboard:: Num3:
+                //     sidebar[SB_KEY_PRESSED] = "Equation 3";
+                //     command = 9;
+                //     break;
+                case sf::Keyboard::Apostrophe:
+                    sidebar[SB_KEY_PRESSED] = "Input Equation";
+                    command = 10;
+                    break;
                 }
-                else
-                {
-                    sidebar[SB_KEY_PRESSED] = "ZOOM IN";
-                    command = 5;
-                }
-                break;
-            case sf::Keyboard::Escape:
-                sidebar[SB_KEY_PRESSED] = "ESC: EXIT";
-                window.close();
-                break;
-            case sf::Keyboard::Num1:
-                sidebar[SB_KEY_PRESSED] = "Equation 1";
-                command = 7;
-                break;
-            case sf::Keyboard::Num2:
-                sidebar[SB_KEY_PRESSED] = "Equation 2";
-                command = 8;
-                break;
-            case sf::Keyboard:: Num3:
-                sidebar[SB_KEY_PRESSED] = "Equation 3";
-                command = 9;
-                break;
-            }
 
-            break;
-        // case sf::Event::MouseEntered:
-        //     mouseIn = true;
-        //     break;
+                break;
+                // case sf::Event::MouseEntered:
+                //     mouseIn = true;
+                //     break;
 
-        // case sf::Event::MouseLeft:
-        //     mouseIn = false;
-        //     break;
+                // case sf::Event::MouseLeft:
+                //     mouseIn = false;
+                //     break;
 
-        // case sf::Event::MouseMoved:
-        //     mouseX = event.mouseMove.x;
-        //     mouseY = event.mouseMove.y;
-        //     // Do something with it if you need to...
-        //     break;
-        // case sf::Event::MouseButtonReleased:
-        //     if (event.mouseButton.button == sf::Mouse::Right)
-        //     {
-        //         sidebar[SB_MOUSE_CLICKED] = "RIGHT CLICK " +
-        //                                     mouse_pos_string(window);
-        //     }
-        //     else
-        //     {
-        //         sidebar[SB_MOUSE_CLICKED] = "LEFT CLICK " +
-        //                                     mouse_pos_string(window);
-        //     }
-        //     break;
-
+                // case sf::Event::MouseMoved:
+                //     mouseX = event.mouseMove.x;
+                //     mouseY = event.mouseMove.y;
+                //     // Do something with it if you need to...
+                //     break;
+                // case sf::Event::MouseButtonReleased:
+                //     if (event.mouseButton.button == sf::Mouse::Right)
+                //     {
+                //         sidebar[SB_MOUSE_CLICKED] = "RIGHT CLICK " +
+                //                                     mouse_pos_string(window);
+                //     }
+                //     else
+                //     {
+                //         sidebar[SB_MOUSE_CLICKED] = "LEFT CLICK " +
+                //                                     mouse_pos_string(window);
+                //     }
+                //     break;
         default:
             break;
         }
