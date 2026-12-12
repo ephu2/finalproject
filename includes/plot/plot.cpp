@@ -23,37 +23,14 @@ void Plot::set_info(graph_info* infoInput)
 {
     //equation (from graph_info)
     info = infoInput;
-    info->_equation = "( cos X ) * X";
-    Queue<Token *> infix = Tokenize(info->_equation);
-    // for (Queue<Token*>::Iterator it = infix.begin(); it != infix.end(); it++)
-    // {
-    //     cout << *(it->_item);
-    // }
-    
-    // Queue<Token *> infix;
+    info->_equation = "10 ^ ( 0 - X ^ 2 )";
     // delete info; 
     // while (!_postfixQueue.empty())
     // {
     //     delete _postfixQueue.pop();
     // }
-    //1 Tokenizer (returns infixQ)
-    // infix.push(new Integer(5));
-    // infix.push(new Integer(10));
-    // infix.push(new Operator("-"));
-    // infix.push(new Integer(3.2));
-    // infix.push(new LeftParen());
-    // infix.push(new Function("sin"));
-    // infix.push(new Function("X"));
-    // infix.push(new RightParen());
-    // infix.push(new Operator("+"));
-    // infix.push(new LeftParen());
-    // infix.push(new Function("cos"));
-    // infix.push(new Function("X"));
-    // infix.push(new RightParen());
-    // infix.push(new Operator("*"));
-    // infix.push(new Operator("/"));
-    // infix.push(new Function("X"));  
-    // infix.push(new Integer(0));
+    //1 Tokenizer (returns infixQ)    
+    Queue<Token *> infix = Tokenize(info->_equation);
     //2 shunting yard (returns postfix)
     ShuntingYard sy(infix);         //initialize
     sy.infix(infix);                //duplicate?
@@ -92,19 +69,33 @@ Queue<Token*> Plot::Tokenize(std::string input){
     std::istringstream stream(input);
     std::string word;
     while (stream >> word) {
-        cout << word;
+        // cout << word;
         if (word == "*" || word == "-" ||           
-                 word == "+" || word == "/" )
+                 word == "+" || word == "/"||
+                 word == "^" )
         {
             infixQueue.push(new Operator(word));
         }
-        else if (
-                 word == "sin" || word == "cos"||
-                 word == "tan" || word == "cot"||
-                 word == "log" || word == "ln"||
-                 word == "abs" || word == "X")
+        //TODO: add more cases for X
+        else if (word == "sin" ||
+                 word == "cos"||
+                 word == "tan" ||
+                  word == "cot"||
+                 word == "log" ||
+                  word == "ln"||
+                 word == "abs" ||
+                  word == "X" ||
+                   word == "x")
         {
-            infixQueue.push(new Function(word));
+            //accept both cases
+            if (word == "x" || word == "X")
+            {
+                infixQueue.push(new Function("X"));
+            }
+            else
+            {
+                infixQueue.push(new Function(word));
+            }
         }
         else if (word == "(")
         {
@@ -114,18 +105,21 @@ Queue<Token*> Plot::Tokenize(std::string input){
         {
             infixQueue.push(new RightParen());
         }
-        if (std::isdigit(word.at(0)))
+        else if (std::isdigit(word.at(0)))
         {
             for (int i = 0; i < word.length(); i++)
             {
                 if (!std::isdigit(word.at(i)))
                 {
-                    assert(!std::isdigit(word.at(i)));
+                    assert(std::isdigit(word.at(i)));
                 }
             }
             infixQueue.push(new Integer(word));
         }    
-        cout << infixQueue;
+        else 
+        {
+            cout << "parsing error in Tokenize" << endl;
+        }
     }
     return infixQueue;
 }

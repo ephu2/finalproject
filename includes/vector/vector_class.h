@@ -18,7 +18,7 @@ template <class T>
 class Vector{
 public:
 
-    Vector(int capacity = 0);
+    Vector(int capacity = MINIMUM_CAPACITY);
     Vector(T *arr, int size);
     // big three:
     ~Vector();
@@ -74,7 +74,7 @@ Vector<T>::Vector(int capacity){
     }
     _vectorPointer = allocate<T>(capacity);
     _capacity = capacity;
-    _how_many = capacity;
+    _how_many = 0;
 }
 
 template <class T>

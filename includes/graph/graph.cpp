@@ -92,7 +92,7 @@ void Graph::draw(sf::RenderWindow* window){
     //evenly space steps
     float step = WORK_PANEL / (info->_points);
     //starting domain
-    float xScreen = info->_domain.x;
+    float xScreen = 0;
     // cout << info->_domain.x << ' ' << info->_domain.y << ' ' << info->_origin.y << endl; 
     for (int i = 0; i < info->_points; i++)
     {

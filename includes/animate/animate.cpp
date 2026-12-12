@@ -122,11 +122,11 @@ void animate::processEvents()
         case sf::Event::KeyPressed:
             switch (event.key.code)
             {
-            case sf::Keyboard::Left:
+            case sf::Keyboard::Right:
                 sidebar[SB_KEY_PRESSED] = "LEFT ARROW";
                 command = 1;
                 break;
-            case sf::Keyboard::Right:
+            case sf::Keyboard::Left:
                 sidebar[SB_KEY_PRESSED] = "RIGHT ARROW";
                 command = 2;
                 break;
@@ -138,13 +138,17 @@ void animate::processEvents()
                 sidebar[SB_KEY_PRESSED] = "DOWN ARROW";
                 command = 4;
                 break;
-            case sf::Keyboard::Equal:
-                sidebar[SB_KEY_PRESSED] = "ZOOM IN";
-                command = 5;
-                break;
-            case sf::Keyboard::Dash:
-                sidebar[SB_KEY_PRESSED] = "ZOOM OUT";
-                command = 6;
+            case sf::Keyboard::Enter:
+                if (event.key.shift)
+                {
+                    sidebar[SB_KEY_PRESSED] = "ZOOM OUT";
+                    command = 6;
+                }
+                else
+                {
+                    sidebar[SB_KEY_PRESSED] = "ZOOM IN";
+                    command = 5;
+                }
                 break;
             case sf::Keyboard::Escape:
                 sidebar[SB_KEY_PRESSED] = "ESC: EXIT";

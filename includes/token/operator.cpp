@@ -13,6 +13,10 @@ Operator::Operator(string opInput)
     {
         _precedence = 2;
     }
+    else if (opInput == "^")
+    {
+        _precedence = 3;
+    }
     else
     {
         _precedence = -1;

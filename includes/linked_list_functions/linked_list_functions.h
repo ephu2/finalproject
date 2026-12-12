@@ -242,7 +242,7 @@ using namespace std;
             prev->_next = delete_this->_next;
         }
         T item = delete_this->_item;
-        delete[] delete_this;
+        delete delete_this;
         return item;
     }
 
