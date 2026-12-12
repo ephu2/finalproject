@@ -50,7 +50,7 @@ Sidebar::Sidebar(float left, float width) : _left(left), _width(width)
     ////this is how you would position text on screen:
     // sb_text.setPosition(sf::Vector2f(10, SCREEN_HEIGHT-sb_text.getLocalBounds().height-5));
 
-    items.push_back("Equations");
+    items.push_back("Current Equation: ");
     // Fill the items vector with empty strings so that we can use [] to read them:
     for (int i = 0; i < 30; i++)
     {
@@ -58,12 +58,15 @@ Sidebar::Sidebar(float left, float width) : _left(left), _width(width)
     }
     //set input string to empty
     userInput = "";
+    equationCount = 0;
+
+    //initialize side bar with sin X
     cout << "Sidebar: CTOR: Exit." << endl;
 }
 
 void Sidebar::draw(sf::RenderWindow &window)
 {
-    const double VERTICAL_LINE_SPACING = 5.0;
+    const double VERTICAL_LINE_SPACING = 20.0;
     const double LEFT_MARGIN = 10.0;
 
     window.draw(rect);
@@ -118,4 +121,20 @@ void Sidebar::equationInput(sf::Event event)
     // Update displayed text (add a '_' cursor if focused)
     inputText = userInput + "_";
     items[3] = inputText;
+}
+
+graph_info* Sidebar::newEquation(){
+    //insert below input
+    items.insert(items.begin() + 4 ,userInput);
+    graph_info* graphOuput = new graph_info;
+    graphOuput->_equation = userInput; 
+    
+    //clear input
+    inputText = "";
+    userInput = "";
+    items[3] = inputText;
+
+    //increase equation count
+    equationCount++;
+    return graphOuput;
 }

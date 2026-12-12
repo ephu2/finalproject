@@ -12,8 +12,9 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
     // System will be implemented to manage the graph_info
     //   at that point, the constructor of the System class will take the graph_info
     //   created by the animate object.
-    _info = new graph_info;
-    system = System(_info);
+    _infoSelect = 0;
+    _info.push_back(new graph_info);
+    system = System(_info.at(_infoSelect));
     window.setFramerateLimit(60);
 
     // mouseIn = true;
@@ -58,6 +59,9 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
 
     //disable text focus
     textFocus = false;
+
+    //set first sidebar to sin X
+    sidebar[1] = "sin X";
     cout << "animate instantiated successfully." << endl;
 }
 
@@ -88,7 +92,7 @@ void animate::Draw()
 void animate::update()
 {
     // cause changes to the data for the next frame
-    system.Step(command,_info);
+    system.Step(command,_info.at(_infoSelect));
     // enable textbox
     if (command == 10 && textFocus == false)
     {
@@ -97,10 +101,19 @@ void animate::update()
     }
     else if (command == 10 && textFocus == true)
     {
+        graph_info* graphOutput;
+
         //switch to graph
         textFocus = false;
+
         //make new graph equation
-        
+        sidebar[2] = "Equation Inputted";
+        graphOutput = sidebar.newEquation();
+        _info.push_back(graphOutput);
+
+        //get graph from sidebar
+        _infoSelect++;
+        system.set_info(_info.at(_infoSelect));
     } 
     command = 0;
     // if (mouseIn)

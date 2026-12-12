@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "../graph/graph_info.h"
 
 using namespace std;
 
@@ -17,6 +18,7 @@ public:
     void draw(sf::RenderWindow& window);
     string& operator [](int index);
     void equationInput(sf::Event event);
+    graph_info* newEquation();                 //push new equation onto sidebar
 private:
     sf::RectangleShape rect;            //sidebar rectangle
     vector<string> items;               //strings to place on the sidebar
@@ -26,7 +28,7 @@ private:
     string inputText;
     float _left;
     float _width;
-
+    int equationCount;
 };
 
 #endif // SIDEBAR_H

@@ -21,7 +21,7 @@ public:
     void render();
     void Draw();
 private:
-    graph_info* _info;
+    Vector<graph_info*> _info;
     System system;                      //container for all the animated objects
     Sidebar sidebar;                    //rectangular message sidebar
     sf::RenderWindow window;
@@ -31,6 +31,7 @@ private:
     int command;                        //command to send to system
     //bool mouseIn;                     //mouse is in the screen
     bool textFocus;                     //text focus
+    int _infoSelect;
 };
 
 // string mouse_pos_string(sf::RenderWindow& window);

@@ -23,7 +23,9 @@ void Plot::set_info(graph_info* infoInput)
 {
     //equation (from graph_info)
     info = infoInput;
-    info->_equation = "10 ^ ( 0 - X ^ 2 )";
+    // info->_equation = "10 ^ ( 0 - X ^ 2 )";
+    info->_equation = "( 68 / 25 ) ^ ( 0 - ( ( 1 / 100 ) * X ) ) * ( cos X )";
+    // info->_equation = "( 68 / 25 ) ^ ( 0 - X ) * ( cos X )";
     // delete info; 
     // while (!_postfixQueue.empty())
     // {
