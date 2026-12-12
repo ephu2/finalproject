@@ -64,7 +64,7 @@ Queue<Token*> ShuntingYard::postfix(){
                     Token* highOp = opStack.pop();
                     postfixQueue.push(highOp);
                 }
-                opStack.push(new Operator(it->_item->op()));
+                opStack.push(new Function(it->_item->op()));
             }
         break;
         }
@@ -79,7 +79,7 @@ Queue<Token*> ShuntingYard::postfix(){
                 postfixQueue.push(opStack.pop());
                 topStack = opStack.top();
             }
-            opStack.pop(); //pop remaining Left Paretheses
+            opStack.pop(); //pop remaining Left Parethesis
         break;
         }
         // default case to handle ALPHA and TK_STRING:

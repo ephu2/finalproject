@@ -63,6 +63,7 @@ double RPN::operator ()(float variable){
         it != _postfixQueue.end() ;it++)
     {
         TOKEN_TYPES type = it->_item->type();
+        cout << *(it->_item);
         switch (type)
         {
         case INTEGER: 
@@ -103,6 +104,7 @@ double RPN::operator ()(float variable){
             cout << "invalid token or parameter(RPN Eval)";
             break;
         }
+        cout << evalStack << endl;
     }   
     return (evalStack.pop()->Num());
 }
