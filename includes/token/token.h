@@ -15,6 +15,7 @@ protected:
 public:
     Token();
     Token(std::string& input,TOKEN_TYPES typeInput);
+    virtual ~Token(){};
     friend ostream& operator <<(ostream& outs, const Token& Token);
     virtual void print(ostream& out) const;
     virtual double Num();       //return double (integer type)

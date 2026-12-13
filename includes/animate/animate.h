@@ -31,9 +31,10 @@ private:
     int command;                        //command to send to system
     //bool mouseIn;                     //mouse is in the screen
     bool textFocus;                     //text focus
-    int _infoSelect;
+    int _infoSelect;                    //select type of graph
 };
 
-// string mouse_pos_string(sf::RenderWindow& window);
+string mouse_pos_string(sf::RenderWindow& window);
+sf::Vector2f mouse_pos_vec(sf::RenderWindow &window);
 
 #endif

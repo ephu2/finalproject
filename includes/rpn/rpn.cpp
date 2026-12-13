@@ -5,8 +5,13 @@ RPN::RPN(Queue<Token*> input){
     _postfixQueue = input;
 }
 
-RPN::~RPN(){
-    
+RPN::~RPN()
+{
+    while (!_postfixQueue.empty())
+    {
+        delete _postfixQueue.front();
+        _postfixQueue.pop();
+    }
 }
 
 double RPN::operator ()(){ 
@@ -70,8 +75,12 @@ double RPN::operator ()(float variable){
             evalStack.push(new Integer(it->_item->Num()));
             break;
         case OPERATOR: {
-            double RHS = (evalStack.pop())->Num();
-            double LHS = (evalStack.pop())->Num();
+            Token* RHSPtr = evalStack.pop();
+            Token* LHSPtr = evalStack.pop();
+            double RHS = RHSPtr->Num();
+            double LHS = LHSPtr->Num();
+            delete RHSPtr;
+            delete LHSPtr;
             double result = RPN::evalOperator(LHS,RHS,it);
             evalStack.push(new Integer(result));
             break;
@@ -93,7 +102,9 @@ double RPN::operator ()(float variable){
             }
             else //handle single paramter function
             {
-                double parameter = (evalStack.pop())->Num();
+                Token* paramterPtr = evalStack.pop();
+                double parameter = paramterPtr->Num();
+                delete paramterPtr;
                 result = RPN::evalFunctionSingle(parameter,it);
             }
             evalStack.push(new Integer(result));
@@ -106,7 +117,10 @@ double RPN::operator ()(float variable){
         }
         // cout << evalStack << endl;
     }   
-    return (evalStack.pop()->Num());
+    Token* resultPtr = evalStack.pop();
+    double result = resultPtr->Num();
+    delete resultPtr;
+    return (result);
 }
 
 double RPN::evalOperator(double LHS,double RHS, Queue<Token *>::Iterator it){

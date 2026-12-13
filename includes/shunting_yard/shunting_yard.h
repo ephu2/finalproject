@@ -17,6 +17,7 @@ private:
     Queue<Token*> _infixQueue;
 public:
     ShuntingYard();
+    ~ShuntingYard();
     ShuntingYard(const Queue<Token*>& infix); //initialize the infix
     void infix(Queue<Token *> infix);   //change the infix
     Queue<Token*> postfix();            //convert to postfix

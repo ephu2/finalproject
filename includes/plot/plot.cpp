@@ -8,7 +8,8 @@
 Plot::~Plot(){
     // while (!_postfixQueue.empty())
     // {
-    //     delete _postfixQueue.pop();
+    //     delete _postfixQueue.front();
+    //     _postfixQueue.pop();
     // }
 }
 
@@ -23,20 +24,15 @@ void Plot::set_info(graph_info* infoInput)
 {
     //equation (from graph_info)
     info = infoInput;
-    // info->_equation = "10 ^ ( 0 - X ^ 2 )";
-    info->_equation = "( 68 / 25 ) ^ ( 0 - ( ( 1 / 100 ) * X ) ) * ( cos X )";
-    // info->_equation = "( 68 / 25 ) ^ ( 0 - X ) * ( cos X )";
-    // delete info; 
     // while (!_postfixQueue.empty())
-    // {
     //     delete _postfixQueue.pop();
     // }
     //1 Tokenizer (returns infixQ)    
     Queue<Token *> infix = Tokenize(info->_equation);
     //2 shunting yard (returns postfix)
     ShuntingYard sy(infix);         //initialize
-    sy.infix(infix);                //duplicate?
     _postfixQueue = sy.postfix();
+    //Shuntingyard deletes infix
 }
 
 Vector<float>* Plot::operator()()

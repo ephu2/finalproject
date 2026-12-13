@@ -8,7 +8,7 @@ Sidebar::Sidebar()
 Sidebar::Sidebar(float left, float width) : _left(left), _width(width)
 {
     cout << "Sidebar CTOR: TOP" << endl;
-    items.reserve(50);
+    items.set_capacity(50);
 
     // set up the sidebar rectangle:
     rect.setFillColor(sf::Color(105, 105, 105)); //(192,192,192)); //silver
@@ -68,15 +68,19 @@ void Sidebar::draw(sf::RenderWindow &window)
 {
     const double VERTICAL_LINE_SPACING = 20.0;
     const double LEFT_MARGIN = 10.0;
-
+    float rowAbove;
     window.draw(rect);
     float height = 10;
 
-    for (vector<string>::iterator it = items.begin();
-         it != items.end(); it++)
+    while (!equationBounds.empty())
+    {
+        equationBounds.erase(0);
+    }
+
+    for (int i = 0; i < items.size(); i++)
     {
         bool blank = false;
-        if (it->length() == 0)
+        if (items.at(i).length() == 0)
         {
             // empty rows must be taken into account (getLocalBounds())
             //     but not drawn
@@ -85,12 +89,22 @@ void Sidebar::draw(sf::RenderWindow &window)
         }
         else
         {
-            sb_text.setString(it->c_str());
+            sb_text.setString(items.at(i));
         }
         sb_text.setPosition(sf::Vector2f(_left + LEFT_MARGIN, height));
+        
+        //use rowAbove to find bounding boxes
+        rowAbove = height;
         height += sb_text.getLocalBounds().height + VERTICAL_LINE_SPACING;
         if (!blank)
+        {
             window.draw(sb_text);
+            //start creating equation bounds on 5th row
+            if (i >= 4)
+            {
+                equationBounds.push_back(sf::FloatRect(_left, rowAbove, _width, height - rowAbove));
+            }
+        }
     }
 }
 
@@ -113,7 +127,6 @@ void Sidebar::equationInput(sf::Event event)
         if (event.text.unicode >= 32 && event.text.unicode < 128 &&
             event.text.unicode != 39 ) {
             //avoid apostrophe input
-            // cout << static_cast<int>(event.text.unicode) << ' ' << endl;
             userInput += static_cast<char>(event.text.unicode);
         }
     }
@@ -125,10 +138,11 @@ void Sidebar::equationInput(sf::Event event)
 
 graph_info* Sidebar::newEquation(){
     //insert below input
-    items.insert(items.begin() + 4 ,userInput);
+    items.insert(4,userInput);
     graph_info* graphOuput = new graph_info;
     graphOuput->_equation = userInput; 
-    
+    items[1] = userInput;
+
     //clear input
     inputText = "";
     userInput = "";
@@ -137,4 +151,49 @@ graph_info* Sidebar::newEquation(){
     //increase equation count
     equationCount++;
     return graphOuput;
+}
+
+int Sidebar::equationSelect(sf::Vector2f mousePos){
+    //check if in sidebar section
+    if (mousePos.x >= _left)
+    {
+        //Check each bounding box
+        for (int i = 0; i < equationBounds.size(); i++)
+        {
+            if (equationBounds.at(i).contains(mousePos))
+            {
+                //change current graph displayed
+                items.at(1) = items.at(i + 4);
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+int Sidebar::equationDelete(sf::Vector2f mousePos){
+    if (mousePos.x >= _left)
+    {
+        
+        //Check each bounding box
+        for (int i = 0; i < equationBounds.size(); i++)
+        {
+            if (equationBounds.at(i).contains(mousePos))
+            {
+                //change current graph displayed
+                if (equationBounds.size() == 0)
+                {
+                    items.at(1) = "sin X";
+                }
+                else 
+                {
+                    items.at(1) = items.at(4);
+                    items.at(i + 4) = "";
+                    equationCount--;
+                }
+                return i;
+            }
+        }
+    }
+    return -1;
 }

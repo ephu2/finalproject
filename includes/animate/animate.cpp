@@ -40,23 +40,13 @@ animate::animate() : sidebar(WORK_PANEL, SIDE_BAR)
         exit(-1);
     }
 
+    //Domain info
     myTextLabel = sf::Text("Initial String for myTextLabel", font);
     myTextLabel.setCharacterSize(20);
     myTextLabel.setStyle(sf::Text::Bold);
     myTextLabel.setFillColor(sf::Color::Green);
-    myTextLabel.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 75));
+    myTextLabel.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 40));
     
-    // Equation = sf::Text("sin x \n cos x", font);
-    // Equation.setCharacterSize(20);
-    // Equation.setStyle(sf::Text::Bold);
-    // Equation.setFillColor(sf::Color::Green);
-    // Equation.setPosition(sf::Vector2f(10, SCREEN_HEIGHT - myTextLabel.getLocalBounds().height - 5));
-    
-
-    // sf::RectangleShape button({200.f, 60.f});
-    // button.setPosition({300.f, 270.f});
-    // button.setFillColor(sf::Color(70, 130, 180));
-
     //disable text focus
     textFocus = false;
 
@@ -93,6 +83,7 @@ void animate::update()
 {
     // cause changes to the data for the next frame
     system.Step(command,_info.at(_infoSelect));
+    
     // enable textbox
     if (command == 10 && textFocus == false)
     {
@@ -108,18 +99,77 @@ void animate::update()
 
         //make new graph equation
         sidebar[2] = "Equation Inputted";
-        graphOutput = sidebar.newEquation();
-        _info.push_back(graphOutput);
+        
+        //handle empty input
+        if (sidebar[3].length() != 1)
+        {
+            graphOutput = sidebar.newEquation();
+            _info.push_back(graphOutput);
 
-        //get graph from sidebar
-        _infoSelect++;
-        system.set_info(_info.at(_infoSelect));
+            //get graph from sidebar
+            _infoSelect++;
+            system.set_info(_info.at(_infoSelect));
+        }
     } 
+    //select from sidebar
+    else if (command == 11)
+    {
+        sf::Vector2f mousePos = mouse_pos_vec(window);
+        int result = sidebar.equationSelect(mousePos);
+        if (result >= 0)
+        {
+            //get reverse due to vector pushing of functions
+            _infoSelect = _info.size() - result - 1;
+            graph_info* selected = _info.at(_infoSelect);
+            system.set_info(selected);
+        }
+    }
+    //remove from sidebar
+    // else if (command == 12)
+    // {
+    //     sf::Vector2f mousePos = mouse_pos_vec(window);
+    //     int result = sidebar.equationDelete(mousePos);
+
+    //     //check if there is is at least 1 graph
+    //     if (result > 0 && _info.size() != 1)
+    //     {
+    //         graph_info* selected;
+    //         //get reverse due to vector pushing of functions
+    //         _infoSelect = _info.size() - result - 1;
+
+    //         //select delete graph_info
+    //         graph_info* infoPtr = _info.at(_infoSelect);
+    //         delete infoPtr;
+    //         _info.erase(_infoSelect);
+
+    //         //select first graph if not select default
+    //         if (_info.size() == 1)
+    //         {
+    //             selected = _info.front(); 
+    //         }
+    //         else
+    //         {
+    //             selected = _info.at(2);
+    //         }
+    //         system.set_info(selected);
+    //     }
+    // }
+    if (command != 0)
+    {
+        myTextLabel.setString("Domain: " + 
+            std::to_string(_info.at(_infoSelect)->_domain.x) +
+            " : " + 
+            std::to_string(_info.at(_infoSelect)->_domain.y));
+    }
+    
+    
+    
+
     command = 0;
     // if (mouseIn)
     // {
     //     // mousePoint red dot:
-    //     mousePoint.setPosition(sf::Mouse::getPosition(window).x - 5,
+    //     mousePoint.setPosition(sf::Mouseo::getPosition(window).x - 5,
     //                            sf::Mouse::getPosition(window).y - 5);
 
     //     // mouse location text for sidebar:
@@ -219,18 +269,21 @@ void animate::processEvents()
                 //     mouseY = event.mouseMove.y;
                 //     // Do something with it if you need to...
                 //     break;
-                // case sf::Event::MouseButtonReleased:
-                //     if (event.mouseButton.button == sf::Mouse::Right)
-                //     {
-                //         sidebar[SB_MOUSE_CLICKED] = "RIGHT CLICK " +
-                //                                     mouse_pos_string(window);
-                //     }
-                //     else
-                //     {
-                //         sidebar[SB_MOUSE_CLICKED] = "LEFT CLICK " +
-                //                                     mouse_pos_string(window);
-                //     }
-                //     break;
+
+                case sf::Event::MouseButtonReleased:
+                    if (event.mouseButton.button == sf::Mouse::Right)
+                    {
+                        sidebar[SB_KEY_PRESSED] = "RIGHT CLICK " +
+                                                    mouse_pos_string(window);
+                        command = 12;
+                    }
+                    else
+                    {
+                        sidebar[SB_KEY_PRESSED] = "LEFT CLICK " +
+                                                    mouse_pos_string(window);
+                        command = 11;
+                    }
+                    break;
         default:
             break;
         }
@@ -249,11 +302,17 @@ void animate::run()
          << "-------ANIMATE MAIN LOOP EXITING ------------" << endl;
 }
 
-// string mouse_pos_string(sf::RenderWindow &window)
-// {
-//     return "(" +
-//            to_string(sf::Mouse::getPosition(window).x) +
-//            ", " +
-//            to_string(sf::Mouse::getPosition(window).y) +
-//            ")";
-// }
+string mouse_pos_string(sf::RenderWindow &window)
+{
+    return "(" +
+           to_string(sf::Mouse::getPosition(window).x) +
+           ", " +
+           to_string(sf::Mouse::getPosition(window).y) +
+           ")";
+}
+
+sf::Vector2f mouse_pos_vec(sf::RenderWindow &window)
+{
+    sf::Vector2i mousePos = sf::Mouse::getPosition(window);
+    return window.mapPixelToCoords(mousePos);
+}

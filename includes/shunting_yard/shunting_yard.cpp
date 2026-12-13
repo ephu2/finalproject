@@ -10,6 +10,14 @@ ShuntingYard::ShuntingYard(const Queue<Token*>& infix)
     _infixQueue = infix;
 }
 
+ShuntingYard::~ShuntingYard(){
+    while (!_infixQueue.empty())
+    {
+        delete _infixQueue.front();
+        _infixQueue.pop();
+    }
+}
+
 void ShuntingYard::infix(Queue<Token*> infix){
     _infixQueue = infix;
 }

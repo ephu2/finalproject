@@ -1,6 +1,9 @@
 #include "graph.h"
 #include "iostream"
 
+//Percent of Zoom IN/OUT
+#define ZOOMFACTOR 0.8
+
 Graph::Graph(){
     _info = nullptr;         //initialize graph _info
     _points = nullptr;
@@ -23,8 +26,9 @@ Graph& Graph::operator=(const Graph& RHS){
 
 Graph::Graph(graph_info* infoInput)
 {
-    set_info(infoInput);             //give graph object graph info
-    update(0,infoInput);            
+    // set_info(infoInput);             //give graph object graph info
+    // update(0,infoInput);  
+    _info = infoInput;          
     _plotter.set_info(_info);         //pass graph's info into plotter
     _points = _plotter();            //get vector of points from plotter
 }
@@ -34,46 +38,54 @@ void Graph::set_info(graph_info* infoInput){
     // info->_equation = infoInput->_equation;
     // info->_windowDimensions = infoInput->_windowDimensions;
     // info->_origin = infoInput->_origin;
-    // info->_scale = infoInput->_scale;
+    // info->_scale = pinfoInput->_scale;
     // info->_domain = infoInput->_domain;
     // info->_points = infoInput->_points;
     _info = infoInput;
-    _points = nullptr;
+    _plotter.set_info(_info);          //pass graph's info into plotter
+    delete _points;                   //delete old points
+    _points = _plotter();             //graph using graph's info
 }
 
 void Graph::update(int command, graph_info* infoInput){
-    //TODO responds to commands
+    float distance = _info->_domain.y - _info->_domain.x; 
+    float pixelPerUnit = SCREEN_HEIGHT/(_info->_domain.y-_info->_domain.x);
     switch (command) {
+        
         //to shift left change domain and origin
         case 1:
-            _info->_domain.x = _info->_domain.x +5;
-            _info->_domain.y = _info->_domain.y +5;
+            _info->_domain.x = _info->_domain.x + (distance * (1 - ZOOMFACTOR) );
+            _info->_domain.y = _info->_domain.y + (distance * (1 - ZOOMFACTOR) );
         break;
         case 2:
-            _info->_domain.x = _info->_domain.x -5;
-            _info->_domain.y = _info->_domain.y -5;
+            _info->_domain.x = _info->_domain.x - (distance * (1 - ZOOMFACTOR) );
+            _info->_domain.y = _info->_domain.y - (distance * (1 - ZOOMFACTOR) );
             break;
             //to shift up change origin
         case 3:
             //move by pixel count
-            _info->_origin.y = _info->_origin.y +100; 
+            _info->_origin.y = _info->_origin.y + ( pixelPerUnit * (distance * (1 - ZOOMFACTOR) ) ); 
             break;
         case 4:
             //move by pixel count
-            _info->_origin.y = _info->_origin.y -100; 
+            _info->_origin.y = _info->_origin.y - ( pixelPerUnit * (distance * (1 - ZOOMFACTOR) ) ); 
             break;
             //to scale change difference in domain
         case 5:
             //zoom in
             //TODO fix scaling after panning
-            _info->_domain.x = _info->_domain.x * 0.8; 
-            _info->_domain.y = _info->_domain.y * 0.8;
+            {
+            _info->_domain.x = _info->_domain.x + (distance * (1 - ZOOMFACTOR) ); 
+            _info->_domain.y = _info->_domain.y - (distance * (1 - ZOOMFACTOR) );
             break;
+            }
         case 6:
             //zoom out
-            _info->_domain.x = _info->_domain.x * 1.2; 
-            _info->_domain.y = _info->_domain.y * 1.2;
+            {
+            _info->_domain.x = _info->_domain.x - (distance * (1 - ZOOMFACTOR) ); 
+            _info->_domain.y = _info->_domain.y + (distance * (1 - ZOOMFACTOR) ); ;
             break;
+            }
             //to scale change difference in domain        
         default:
             break;
